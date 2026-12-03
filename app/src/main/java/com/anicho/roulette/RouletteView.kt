@@ -99,7 +99,7 @@ class RouletteView @JvmOverloads constructor(
     private val pegRingR get() = radius * 0.95f
     private val pegR get() = radius * 0.026f
     private val tipR get() = radius * 0.925f
-    private val pivotY get() = cy - radius * 1.28f
+    private val needlePivotY get() = cy - radius * 1.28f
     /** 핀과 바늘 끝이 닿는 반폭 (deg) */
     private val pegHalfDeg get() = Math.toDegrees(((pegR + radius * 0.008f) / pegRingR).toDouble())
     /** 바늘이 이 각도까지 밀리면 핀이 넘어감 (deg) */
@@ -404,7 +404,7 @@ class RouletteView @JvmOverloads constructor(
 
     private fun drawNeedle(c: Canvas) {
         val px = cx
-        val py = pivotY
+        val py = needlePivotY
         val nr = Math.toRadians(needle)
         val tx = cx + tipR * sin(nr).toFloat()
         val ty = cy - tipR * cos(nr).toFloat()
