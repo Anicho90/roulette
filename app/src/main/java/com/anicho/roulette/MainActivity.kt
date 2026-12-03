@@ -124,7 +124,7 @@ class MainActivity : Activity() {
                 val et = EditText(this).apply {
                     setText(names[i])
                     hint = "칸 ${i + 1} 이름"
-                    isSingleLine = true
+                    setSingleLine(true)
                     inputType = InputType.TYPE_CLASS_TEXT
                 }
                 edits.add(et)
